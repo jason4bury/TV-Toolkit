@@ -21,7 +21,7 @@
     Show data: TVmaze (https://www.tvmaze.com), CC BY-SA 4.0
 #>
 $AppName    = 'TV Toolkit'
-$AppVersion = '1.03'
+$AppVersion = '1.04'
 $Copyright  = 'Copyright (c) 2026 Jason Rhodes'
 $AppId      = 'jason4bury.TV-Toolkit'   # taskbar ID; the shortcut made by New-TVToolkitShortcut.ps1 uses the same one
 
@@ -1814,10 +1814,11 @@ $MainXaml = @'
                     <Grid Margin="20,16,10,0">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                         <WrapPanel Margin="4,0,0,10">
-                            <Grid Width="240" Margin="0,0,16,6">
+                            <Grid Width="240" Margin="0,0,8,6">
                                 <TextBox x:Name="txtCastSearch"/>
                                 <TextBlock x:Name="txtCastSearchHint" Text="Search cast or character..." IsHitTestVisible="False" Foreground="{StaticResource Sub}" Margin="11,0,0,0" VerticalAlignment="Center"/>
                             </Grid>
+                            <Button x:Name="btnClearCastSearch" Content="Clear" Margin="0,0,16,6" ToolTip="Empty the cast search (Esc)"/>
                             <TextBlock Text="Show" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,8,6"/>
                             <ComboBox x:Name="cmbCastFilter" Width="220" Margin="0,0,16,6"/>
                             <TextBlock Text="Sort" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,8,6"/>
@@ -1946,10 +1947,11 @@ $MainXaml = @'
                         <CheckBox x:Name="chkMissOwned" Content="Only seasons I have some of" Margin="0,0,16,6"/>
                         <CheckBox x:Name="chkMissSpecials" Content="Include specials" Margin="0,0,16,6"/>
                         <CheckBox x:Name="chkMissContinuing" Content="Continuing shows only" Margin="0,0,16,6"/>
-                        <Grid Width="220" Margin="0,0,10,6">
+                        <Grid Width="220" Margin="0,0,8,6">
                             <TextBox x:Name="txtMissFilter"/>
                             <TextBlock x:Name="txtMissFilterHint" Text="Filter by show..." IsHitTestVisible="False" Foreground="{StaticResource Sub}" Margin="11,0,0,0" VerticalAlignment="Center"/>
                         </Grid>
+                        <Button x:Name="btnClearMissFilter" Content="Clear" Margin="0,0,10,6" ToolTip="Empty the show filter (Esc)"/>
                         <TextBlock x:Name="txtMissSummary" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,0,6"/>
                     </WrapPanel>
                     <DataGrid Grid.Row="2" x:Name="dgMissing">
@@ -2357,7 +2359,7 @@ $MainXaml = @'
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                             <StackPanel>
                                 <TextBlock Text="Getting started" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="1.  Settings: put in your TV folders, one per line. Each folder inside is a show (Show\S01\Show - 1x01 - Title.mkv). Season folders can be S01, Season 1 or Specials.&#x0a;2.  Save settings, then scan (F5). The first scan matches every show with TVmaze, which takes a minute or two.&#x0a;3.  A show marked NO MATCH or CHECK MATCH needs its match checking: open it and choose Confirm match if it's right, or Fix match... to pick the show."/>
+                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="1.  Settings: put in your TV folders, one per line. Each folder inside is a show (Show\S01\Show - 1x01 - Title.mkv). Season folders can be S01, Season 1 or Specials.&#x0a;2.  Save settings, then scan (F5). The first scan matches every show with TVmaze, which takes a minute or two.&#x0a;3.  A show marked NO MATCH or CHECK MATCH needs its match checking: open it and choose Confirm match if it's right, or Fix match... to pick the show (Clear empties its search box)."/>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
@@ -2369,7 +2371,7 @@ $MainXaml = @'
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                             <StackPanel>
                                 <TextBlock Text="Keeping up" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="New: episodes that arrived on the drive recently, newest first.&#x0a;Calendar: the week ahead with UK air times and channels, and anything that aired in the last 7 days that you don't have. Save the next 3 months as an .ics file for Outlook, Google Calendar or your phone.&#x0a;Missing episodes: aired episodes that aren't on disk, with options for specials, owned seasons only and continuing shows only."/>
+                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="New: episodes that arrived on the drive recently, newest first.&#x0a;Calendar: the week ahead with UK air times and channels, and anything that aired in the last 7 days that you don't have. Save the next 3 months as an .ics file for Outlook, Google Calendar or your phone.&#x0a;Missing episodes: aired episodes that aren't on disk, with options for specials, owned seasons only and continuing shows only. Filter by show narrows the list; Clear (or Esc) empties it."/>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
@@ -2381,7 +2383,7 @@ $MainXaml = @'
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                             <StackPanel>
                                 <TextBlock Text="Everything else" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="Cast: everyone in your shows, with photos, biographies and their other TV work.&#x0a;Stats: shows, episodes, space used, viewing time, free space per drive and charts.&#x0a;Utilities: backup and restore, moving settings to another PC, a printable show list, refreshing all show info and clearing the picture cache.&#x0a;Settings > Look: the dark Test Card look, a light version, or follow Windows."/>
+                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="Cast: everyone in your shows, with photos, biographies and their other TV work. Search cast or character narrows it; Clear (or Esc) empties it.&#x0a;Stats: shows, episodes, space used, viewing time, free space per drive and charts.&#x0a;Utilities: backup and restore, moving settings to another PC, a printable show list, refreshing all show info and clearing the picture cache.&#x0a;Settings > Look: the dark Test Card look, a light version, or follow Windows."/>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
@@ -3862,6 +3864,7 @@ $MatchXaml = @'
         <TextBlock x:Name="txtHead" Style="{StaticResource H2}" TextWrapping="Wrap"/>
         <DockPanel Grid.Row="1" Margin="0,0,0,10">
             <Button x:Name="btnGo" DockPanel.Dock="Right" Content="Search" Style="{StaticResource AccentButton}" Margin="8,0,0,0" IsDefault="True"/>
+            <Button x:Name="btnClearQuery" DockPanel.Dock="Right" Content="Clear" Margin="8,0,0,0" ToolTip="Empty the search box"/>
             <TextBox x:Name="txtQuery"/>
         </DockPanel>
         <DataGrid Grid.Row="2" x:Name="dgRes" SelectionMode="Single">
@@ -3899,6 +3902,7 @@ function Show-ShowPicker([string]$Heading, [string]$Query, [string]$OkText = 'Us
         $w.Cursor = $null
     }
     $u.btnGo.Add_Click($doSearch)
+    $u.btnClearQuery.Add_Click({ $u.txtQuery.Clear(); [void]$u.txtQuery.Focus() })
     $u.dgRes.Add_SelectionChanged({ $r = $u.dgRes.SelectedItem; $u.btnOk.IsEnabled = [bool]$r; if ($r) { $u.txtOverview.Text = $r.Overview } })
     $u.dgRes.Add_MouseDoubleClick({ if ($u.dgRes.SelectedItem) { $script:PickerResult = $u.dgRes.SelectedItem; $w.DialogResult = $true } })
     $u.btnOk.Add_Click({ $script:PickerResult = $u.dgRes.SelectedItem; $w.DialogResult = $true })
@@ -4096,6 +4100,8 @@ $ui.btnPersonBioMore.Add_Click({
 })
 $ui.dgCredits.Add_MouseDoubleClick({ $r = $ui.dgCredits.SelectedItem; if ($r -and "$($r.Url)" -match '^https://www\.tvmaze\.com/') { Start-Process $r.Url } })
 $ui.txtCastSearch.Add_TextChanged({ $ui.txtCastSearchHint.Visibility = $(if ($ui.txtCastSearch.Text) { 'Collapsed' } else { 'Visible' }); Update-CastWall })
+$ui.btnClearCastSearch.Add_Click({ $ui.txtCastSearch.Clear(); [void]$ui.txtCastSearch.Focus() })
+$ui.txtCastSearch.Add_PreviewKeyDown({ param($eventSource, $e) if ($e.Key -eq 'Escape' -and $ui.txtCastSearch.Text) { $e.Handled = $true; $ui.txtCastSearch.Clear() } })
 $ui.cmbCastFilter.Add_SelectionChanged({ Update-CastWall })
 $ui.cmbCastSort.Add_SelectionChanged({ Update-CastWall })
 
@@ -4106,6 +4112,8 @@ $ui.chkMissSpecials.IsChecked = [bool]$TVT.Settings.MissSpecials
 $ui.chkMissContinuing.IsChecked = [bool]$TVT.Settings.MissContinuing
 $ui.btnMissRun.Add_Click({ Start-MissingCheck })
 $ui.txtMissFilter.Add_TextChanged({ $ui.txtMissFilterHint.Visibility = $(if ($ui.txtMissFilter.Text) { 'Collapsed' } else { 'Visible' }); Update-MissingGrid })
+$ui.btnClearMissFilter.Add_Click({ $ui.txtMissFilter.Clear(); [void]$ui.txtMissFilter.Focus() })
+$ui.txtMissFilter.Add_PreviewKeyDown({ param($eventSource, $e) if ($e.Key -eq 'Escape' -and $ui.txtMissFilter.Text) { $e.Handled = $true; $ui.txtMissFilter.Clear() } })
 $ui.btnMissGo.Add_Click({ $r = $ui.dgMissing.SelectedItem; if ($r) { $ui.tabMain.SelectedItem = $ui.tLibrary; Open-Show $r.Folder } })
 $ui.dgMissing.Add_MouseDoubleClick({ $r = $ui.dgMissing.SelectedItem; if ($r) { $ui.tabMain.SelectedItem = $ui.tLibrary; Open-Show $r.Folder } })
 $ui.btnMissIgnore.Add_Click({
@@ -4385,6 +4393,9 @@ $ui.txtAboutVersion.Text = "v$AppVersion  $DOT  $Copyright  $DOT  MIT licence  $
 $ui.txtHeaderVersion.Text = "v$AppVersion"
 $Win.Title = "$AppName v$AppVersion"
 $ui.txtAboutNew.Text = @"
+1.04
+$DOT  A Clear button beside the cast search, the missing-episodes show filter and the Fix match search box (Esc does the same in the first two).
+
 1.03
 $DOT  A light look: Settings > Look chooses the dark Test Card look (as before), a light version, or follow Windows.
 $DOT  Help: a new Help page (or F1) on getting started, the library, keeping up, tidying up and the keys.

@@ -6,6 +6,10 @@ All notable changes to TV Toolkit are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.04] - 2026-12-25
+### Added
+- **Clear** button beside the cast search, the missing-episodes show filter and the Fix match search box (Esc does the same in the cast search and the show filter).
+
 ## [1.03] - 2026-11-19
 ### Added
 - **A light look.** Settings has a new **Look** card: **Dark (Test Card)**, the look so far and still
