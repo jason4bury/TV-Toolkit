@@ -10,6 +10,9 @@
         'PSUseSingularNouns',
         # Event handlers and background-work callbacks have fixed signatures (sender and
         # event args; result, error and context), and not every handler uses every one.
-        'PSReviewUnusedParameter'
+        'PSReviewUnusedParameter',
+        # The script is split into parts in src\parts. A variable set in one part and used in another
+        # ($ui, $CoreScript...) looks unused to this rule, which reads each file on its own.
+        'PSUseDeclaredVarsMoreThanAssignments'
     )
 }

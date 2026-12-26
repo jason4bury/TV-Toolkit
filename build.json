@@ -8,6 +8,13 @@
   "Release": {
     "Files": {
       "TV-Toolkit.ps1": "src\\TV-Toolkit.ps1",
+      "parts\\01-Core.ps1": "src\\parts\\01-Core.ps1",
+      "parts\\02-Settings-look-and-window.ps1": "src\\parts\\02-Settings-look-and-window.ps1",
+      "parts\\03-Helpers-and-background-work.ps1": "src\\parts\\03-Helpers-and-background-work.ps1",
+      "parts\\04-Library-and-show-details.ps1": "src\\parts\\04-Library-and-show-details.ps1",
+      "parts\\05-Pages.ps1": "src\\parts\\05-Pages.ps1",
+      "parts\\06-Dialogs-and-events.ps1": "src\\parts\\06-Dialogs-and-events.ps1",
+      "parts\\07-Utilities-settings-and-start.ps1": "src\\parts\\07-Utilities-settings-and-start.ps1",
       "New-TVToolkitShortcut.ps1": "src\\New-TVToolkitShortcut.ps1",
       "TV Toolkit.cmd": "release\\TV Toolkit.cmd",
       "assets\\TV-Toolkit.ico": "assets\\TV-Toolkit.ico",
