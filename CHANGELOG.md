@@ -6,6 +6,10 @@ All notable changes to TV Toolkit are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.06] - 2026-12-26
+### Changed
+- Easier-to-see scrollbars in the light look: the scrollbar handle is darker, so it stands out from the page. The dark look is unchanged.
+
 ## [1.05] - 2026-12-26
 ### Changed
 - The script is now split into smaller parts (in `src\parts`), which makes it easier to look after. Nothing changes in how it works.

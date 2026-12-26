@@ -21,7 +21,7 @@
     Show data: TVmaze (https://www.tvmaze.com), CC BY-SA 4.0
 #>
 $AppName    = 'TV Toolkit'
-$AppVersion = '1.05'
+$AppVersion = '1.06'
 $Copyright  = 'Copyright (c) 2026 Jason Rhodes'
 $AppId      = 'jason4bury.TV-Toolkit'   # taskbar ID; the shortcut made by New-TVToolkitShortcut.ps1 uses the same one
 

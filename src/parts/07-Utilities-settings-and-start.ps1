@@ -156,6 +156,9 @@ $ui.txtAboutVersion.Text = "v$AppVersion  $DOT  $Copyright  $DOT  MIT licence  $
 $ui.txtHeaderVersion.Text = "v$AppVersion"
 $Win.Title = "$AppName v$AppVersion"
 $ui.txtAboutNew.Text = @"
+1.06
+$DOT  Easier-to-see scrollbars in the light look: the scrollbar handle is darker, so it stands out from the page.
+
 1.05
 $DOT  If something goes wrong while saving your settings on closing, or putting back renamed files, TV Toolkit now notes it in its log instead of carrying on without a word.
 $DOT  Behind the scenes: the script is now split into smaller parts, which makes it easier to look after. Nothing changes in how it works.
