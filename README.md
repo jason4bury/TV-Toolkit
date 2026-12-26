@@ -38,6 +38,12 @@ TV Toolkit reads your TV folders, matches each show with [TVmaze](https://www.tv
 - A top bar with new, shows, episodes, used and free at a glance, and when the library was last scanned
 - **Dark or light**: the dark Test Card look, a light version, or follow Windows (Settings > Look). A **Help** page (F1) explains it all
 
+## 🖼️ Screenshots
+
+![TV Toolkit's poster wall with ten made-up shows](docs/screenshots/main.png)
+
+![The Calendar: the week ahead from the made-up shows](docs/screenshots/second.png)
+
 ## 📋 Requirements
 
 - Windows 10 or 11 with Windows PowerShell 5.1 (built in, nothing to install)
