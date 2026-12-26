@@ -21,7 +21,7 @@
     Show data: TVmaze (https://www.tvmaze.com), CC BY-SA 4.0
 #>
 $AppName    = 'TV Toolkit'
-$AppVersion = '1.04'
+$AppVersion = '1.05'
 $Copyright  = 'Copyright (c) 2026 Jason Rhodes'
 $AppId      = 'jason4bury.TV-Toolkit'   # taskbar ID; the shortcut made by New-TVToolkitShortcut.ps1 uses the same one
 
@@ -172,7 +172,7 @@ $DOT = [string][char]0x00B7
 . (Join-Path $PSScriptRoot 'parts\06-Dialogs-and-events.ps1')
 . (Join-Path $PSScriptRoot 'parts\07-Utilities-settings-and-start.ps1')
 $Win.Add_Closing({
-    try { Save-Settings } catch { Write-Verbose $_.Exception.Message }
+    try { Save-Settings } catch { Write-StartLog "Couldn't save the settings on closing: $($_.Exception.Message)" }
     if ($script:Lib.Count) { Save-Session }
     # Ask any background work (downloads, checks) to stop so closing doesn't wait for it
     foreach ($j in @($script:Jobs)) { try { [void]$j.PS.BeginStop($null, $null) } catch { Write-Verbose $_.Exception.Message } }

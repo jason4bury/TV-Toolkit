@@ -6,6 +6,12 @@ All notable changes to TV Toolkit are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.05] - 2026-12-26
+### Changed
+- The script is now split into smaller parts (in `src\parts`), which makes it easier to look after. Nothing changes in how it works.
+### Fixed
+- If something goes wrong while saving your settings or the "since you last opened it" note on closing, putting back renamed files, or reading one of TV Toolkit's own saved files, it is now written to the log (`Logs\startup.log`, or `Logs\tvinfo.log` for saved show files) instead of being dropped without a word. Nothing else changes in what you see.
+
 ## [1.04] - 2026-12-25
 ### Added
 - **Clear** button beside the cast search, the missing-episodes show filter and the Fix match search box (Esc does the same in the cast search and the show filter).

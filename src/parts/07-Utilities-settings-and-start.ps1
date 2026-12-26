@@ -156,6 +156,10 @@ $ui.txtAboutVersion.Text = "v$AppVersion  $DOT  $Copyright  $DOT  MIT licence  $
 $ui.txtHeaderVersion.Text = "v$AppVersion"
 $Win.Title = "$AppName v$AppVersion"
 $ui.txtAboutNew.Text = @"
+1.05
+$DOT  If something goes wrong while saving your settings on closing, or putting back renamed files, TV Toolkit now notes it in its log instead of carrying on without a word.
+$DOT  Behind the scenes: the script is now split into smaller parts, which makes it easier to look after. Nothing changes in how it works.
+
 1.04
 $DOT  A Clear button beside the cast search, the missing-episodes show filter and the Fix match search box (Esc does the same in the first two).
 
@@ -318,7 +322,7 @@ function Save-Session {
         $miss = @(); if ($script:Lib.Count) { $miss = @((Get-MissingKeySet).Keys) }
         $o = [ordered]@{ Time = (Get-Date).ToUniversalTime().Ticks; Missing = $miss }
         [IO.File]::WriteAllText($script:SessionPath, ($o | ConvertTo-Json -Depth 3 -Compress), [Text.Encoding]::UTF8)
-    } catch { Write-Verbose $_.Exception.Message }
+    } catch { Write-StartLog "Couldn't save last-session.json: $($_.Exception.Message)" }
 }
 $ui.btnSinceClose.Add_Click({ $script:SinceClosed = $true; $ui.bdSince.Visibility = 'Collapsed' })
 $ui.btnSinceNew.Add_Click({ $script:SinceClosed = $true; $ui.bdSince.Visibility = 'Collapsed'; $ui.tabMain.SelectedItem = $ui.tNew })

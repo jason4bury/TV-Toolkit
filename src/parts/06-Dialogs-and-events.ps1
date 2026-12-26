@@ -315,7 +315,7 @@ $ui.btnNamesUndo.Add_Click({
     if (-not (Confirm-Action "Undo the rename batch from $([IO.Path]::GetFileNameWithoutExtension($logFile).Replace('renames-',''))? ($($lines.Count) file(s))" $AppName 'Undo renames' 'Cancel')) { return }
     $fails = 0
     [array]::Reverse($lines)
-    foreach ($l in $lines) { $p = $l.Split("`t"); try { if (Test-Path -LiteralPath $p[1]) { [IO.File]::Move($p[1], $p[0]) } } catch { $fails++ } }
+    foreach ($l in $lines) { $p = $l.Split("`t"); try { if (Test-Path -LiteralPath $p[1]) { [IO.File]::Move($p[1], $p[0]) } } catch { $fails++; Write-StartLog "Couldn't undo the rename of $($p[1]): $($_.Exception.Message)" } }
     Rename-Item -LiteralPath $logFile -NewName ([IO.Path]::GetFileName($logFile) + '.undone') -ErrorAction SilentlyContinue
     $script:LastRenameLog = $null
     Show-Msg $(if ($fails) { "Undone, but $fails file(s) couldn't be put back." } else { 'Rename batch undone.' })

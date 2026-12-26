@@ -51,7 +51,7 @@ function Show-TVMessage([string]$Text, [string]$Kind = 'Information', [string[]]
             $owner = $Win
             foreach ($o in $Win.OwnedWindows) { if ($o.IsVisible -and $o.IsActive) { $owner = $o } }
         }
-    } catch { $owner = $null }
+    } catch { $owner = $null }   # no main window to sit over yet: the box centres on the screen instead
     $d = New-Window $MsgXaml
     $w = $d.Window; $u = $d.UI
     # wide enough for the buttons in one row (about 7.5 px a letter plus padding), and wider for a long message
@@ -59,7 +59,7 @@ function Show-TVMessage([string]$Text, [string]$Kind = 'Information', [string[]]
     $width = 460; if ($Text.Length -gt 380) { $width = 560 }; if ($need -gt $width) { $width = [math]::Min(720, $need) }
     $w.Width = $width
     try { if ($Win -and $Win.Icon) { $w.Icon = $Win.Icon } } catch { Write-Verbose $_.Exception.Message }
-    if ($owner) { try { $w.Owner = $owner } catch { $owner = $null } }
+    if ($owner) { try { $w.Owner = $owner } catch { $owner = $null } }   # owner window already closing: centre on the screen instead
     if (-not $owner) { $w.WindowStartupLocation = 'CenterScreen'; $w.Topmost = $true; $w.ShowInTaskbar = $true }
     $u.mBadge.Background = (New-Object Windows.Media.BrushConverter).ConvertFromString($k.Color)   # bright in both looks, like the badges
     $u.mGlyph.Text = $k.Glyph
@@ -104,7 +104,7 @@ function Get-Bitmap([string]$Path, [int]$Width = 0) {
         $b.EndInit()
         $b.Freeze()
         return $b
-    } catch { return $null } finally { if ($fs) { $fs.Dispose() } }
+    } catch { return $null } finally { if ($fs) { $fs.Dispose() } }   # a missing or damaged picture just isn't shown (called for every poster, so not logged)
 }
 function Get-HashName([string]$s) {
     $md5 = [Security.Cryptography.MD5]::Create()
@@ -184,7 +184,7 @@ function Get-CachedBitmap([string]$path, [int]$width) {
     }
     return $script:BitmapCache[$k]
 }
-function Format-Date([string]$d) { try { return ([datetime]::ParseExact($d.Substring(0, 10), 'yyyy-MM-dd', $null)).ToString('d MMM yyyy') } catch { return $d } }
+function Format-Date([string]$d) { try { return ([datetime]::ParseExact($d.Substring(0, 10), 'yyyy-MM-dd', $null)).ToString('d MMM yyyy') } catch { return $d } }   # not a yyyy-MM-dd date: shown as it is
 function Open-InExplorer([string]$path) {
     if (-not $path) { return }
     if (Test-Path -LiteralPath $path -PathType Leaf) { Start-Process explorer.exe "/select,`"$path`"" }

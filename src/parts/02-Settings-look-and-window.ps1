@@ -34,7 +34,7 @@ function Test-LightLook {
     $mode = [string]$TVT.Settings.Theme
     if ($mode -eq 'Light') { return $true }
     if ($mode -eq 'System') {
-        try { return ([int](Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 1) } catch { return $false }
+        try { return ([int](Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 1) } catch { return $false }   # setting not there (older Windows): use the dark look
     }
     return $false
 }

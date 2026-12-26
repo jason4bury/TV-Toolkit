@@ -35,7 +35,7 @@ function Set-Progress([string]$Text, [double]$Pct = -1) {
 # ---------- small file helpers ----------
 function Read-JsonFile([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return $null }
-    try { return ([IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json) } catch { return $null }
+    try { return ([IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json) } catch { Write-InfoLog "Couldn't read $($Path): $($_.Exception.Message)"; return $null }
 }
 function Write-JsonFile([string]$Path, $Object) {
     $dir = Split-Path -Parent $Path
@@ -579,7 +579,7 @@ function Get-SeriesInfo([int]$Id, [switch]$Force, [switch]$CacheOnly) {
     if ($cached -and -not $Force) {
         if ($CacheOnly) { return $cached }
         $days = 3; if ($cached.Status -match 'Ended') { $days = 30 }
-        try { $age = ((Get-Date) - [datetime]::Parse($cached.Fetched)).TotalDays } catch { $age = 999 }
+        try { $age = ((Get-Date) - [datetime]::Parse($cached.Fetched)).TotalDays } catch { $age = 999 }   # no readable fetch date: treat the cached copy as old and fetch it again
         $maxDays = [int]$TVT.Settings.RefreshDays; if ($maxDays -gt 0 -and $cached.Status -notmatch 'Ended') { $days = $maxDays }
         if ($age -lt $days) { return $cached }
     }
@@ -632,7 +632,7 @@ function Get-MissingEpisodes($lib, $MatchMap, [switch]$Specials, [switch]$OwnedS
         if ($IgnoreShows -contains $show.Folder) { continue }
         $m = $MatchMap[$show.Folder]; if (-not $m -or $m.Id -le 0) { continue }
         Set-Progress ("Checking {0} ({1}/{2})" -f $show.Name, $i, $shows.Count) ($i / $shows.Count * 100)
-        try { $info = Get-SeriesInfo $m.Id } catch { continue }
+        try { $info = Get-SeriesInfo $m.Id } catch { continue }   # Invoke-Maze has already written the failure to tvinfo.log; this show is skipped
         if (-not $info) { continue }
         if ($ContinuingOnly -and $info.Status -match 'Ended') { continue }
         foreach ($e in @($info.Episodes)) {
@@ -764,7 +764,7 @@ function Get-LocalAirTime($e) {
     $st = $e.Stamp
     if (-not $st) { return $null }
     if ($st -is [datetime]) { return $st.ToLocalTime() }
-    try { return ([DateTimeOffset]::Parse("$st", [Globalization.CultureInfo]::InvariantCulture)).LocalDateTime } catch { return $null }
+    try { return ([DateTimeOffset]::Parse("$st", [Globalization.CultureInfo]::InvariantCulture)).LocalDateTime } catch { return $null }   # no usable air time: the episode is shown without one
 }
 function Get-CalendarEpisodes($lib, $MatchMap, [switch]$Refresh) {
     $from = (Get-Date).Date.AddDays(-42).ToString('yyyy-MM-dd'); $to = (Get-Date).Date.AddDays(91).ToString('yyyy-MM-dd')

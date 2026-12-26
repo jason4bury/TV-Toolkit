@@ -171,7 +171,7 @@ function Get-DriveTiles($shows) {
     $drives = @{}
     foreach ($r in @($TVT.Settings.Roots)) { if ("$r" -match '^([A-Za-z]):') { $drives[$Matches[1].ToUpper()] = $true } }
     foreach ($letter in ($drives.Keys | Sort-Object)) {
-        try { $di = [IO.DriveInfo]::new($letter); if (-not $di.IsReady) { continue } } catch { continue }
+        try { $di = [IO.DriveInfo]::new($letter); if (-not $di.IsReady) { continue } } catch { continue }   # drive not there or not ready: no tile for it
         $total = [double]$di.TotalSize; $free = [double]$di.AvailableFreeSpace; $used = $total - $free
         if ($total -le 0) { continue }
         $recent = 0.0
@@ -487,7 +487,7 @@ function Format-Age([string]$from, [string]$to) {
         $b = $(if ($to) { [datetime]::ParseExact($to.Substring(0, 10), 'yyyy-MM-dd', $null) } else { (Get-Date).Date })
         $n = $b.Year - $a.Year; if ($b.DayOfYear -lt $a.DayOfYear) { $n-- }
         return $n
-    } catch { return $null }
+    } catch { return $null }   # birth or death date not known exactly: no age shown
 }
 
 function Open-Person([string]$Key, [string]$ReturnFolder = $null, [string]$FallbackName = '', [string]$FallbackImage = '') {
