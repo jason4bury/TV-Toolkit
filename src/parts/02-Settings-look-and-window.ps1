@@ -1289,48 +1289,14 @@ $MainXaml = @'
 
             <!-- ================= HELP ================= -->
             <TabItem Header="Help" Style="{StaticResource Nav}" x:Name="tHelp">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="24,18" MaxWidth="900" HorizontalAlignment="Left">
-                        <TextBlock Text="Help" Style="{StaticResource H1}" Margin="0,0,0,6"/>
-                        <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,16" Text="TV Toolkit reads your TV folders, matches each show with TVmaze and keeps an eye on what you have. It never renames, moves or deletes anything without asking, and files you move out go to a holding folder rather than being deleted."/>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Getting started" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="1.  Settings: put in your TV folders, one per line. Each folder inside is a show (Show\S01\Show - 1x01 - Title.mkv). Season folders can be S01, Season 1 or Specials.&#x0a;2.  Save settings, then scan (F5). The first scan matches every show with TVmaze, which takes a minute or two.&#x0a;3.  A show marked NO MATCH or CHECK MATCH needs its match checking: open it and choose Confirm match if it's right, or Fix match... to pick the show (Clear empties its search box)."/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Library" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="A poster wall or a sortable list. Badges show new episodes, episodes airing this week, ended shows and matches to check; a green tick means you have every aired episode of the latest season. Click a show for its overview, cast, seasons and episode list.&#x0a;Search by name, channel, genre, status or year with Ctrl+F (Esc clears), or type a letter to jump to shows starting with it."/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Keeping up" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="New: episodes that arrived on the drive recently, newest first.&#x0a;Calendar: the week ahead with UK air times and channels, and anything that aired in the last 7 days that you don't have. Save the next 3 months as an .ics file for Outlook, Google Calendar or your phone.&#x0a;Missing episodes: aired episodes that aren't on disk, with options for specials, owned seasons only and continuing shows only. Filter by show narrows the list; Clear (or Esc) empties it."/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Tidying up" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="Filename checker: files that don't follow Show - 1x01 - Title, have the wrong title or sit in the wrong season folder. Preview, rename (subtitles, .nfo files and artwork go with the video) and undo.&#x0a;Duplicates &amp; quality: more than one file for the same episode, and picture quality per show. Move the copies you don't want to the holding folder (set it in Settings).&#x0a;Problem files: tiny or unreadable episodes, unfinished downloads, samples, episodes outside a season folder, junk and orphan files, and empty folders."/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Everything else" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="Cast: everyone in your shows, with photos, biographies and their other TV work. Search cast or character narrows it; Clear (or Esc) empties it.&#x0a;Stats: shows, episodes, space used, viewing time, free space per drive and charts.&#x0a;Utilities: backup and restore, moving settings to another PC, a printable show list, refreshing all show info and clearing the picture cache.&#x0a;Settings > Look: the dark Test Card look, a light version, or follow Windows."/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Keys" Style="{StaticResource H2}"/>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="F5  rescan the library     Ctrl+F  search     Esc  clear the search     F1  this page"/>
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
+                <DockPanel Margin="24,18,24,14" TextElement.FontSize="14.5">
+                    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
+                    <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                        <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/>
+                        </ScrollViewer>
+                    </Border>
+                </DockPanel>
             </TabItem>
 
             <!-- ================= ABOUT ================= -->

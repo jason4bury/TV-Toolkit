@@ -6,6 +6,10 @@ All notable changes to TV Toolkit are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.07] - 2026-12-27
+### Changed
+- **Help** has a new look, like Download Queue Board's: buttons along the top for each topic (Getting started, Library, Keeping up, Tidying up and More), a big title for the page, headings in the app's colour, and lists with bullets and numbers so the steps are easier to follow. The wording is the same, just grouped into pages.
+
 ## [1.06] - 2026-12-26
 ### Changed
 - Easier-to-see scrollbars in the light look: the scrollbar handle is darker, so it stands out from the page. The dark look is unchanged.

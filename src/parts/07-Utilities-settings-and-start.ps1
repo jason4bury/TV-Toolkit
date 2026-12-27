@@ -142,6 +142,103 @@ $ui.tabMain.Add_SelectionChanged({
     elseif ($t -eq $ui.tUtils) { Update-BackupInfo }
 })
 
+# ---------- Help (the Help tab: topic buttons along the top, like Download Queue Board's) ----------
+$script:HelpText = @'
+=== Getting started
+## What it does
+TV Toolkit reads your TV folders, matches each show with TVmaze and keeps an eye on what you have. It never renames, moves or deletes anything without asking, and files you move out go to a holding folder rather than being deleted.
+## Getting started
+1. Settings: put in your TV folders, one per line. Each folder inside is a show (Show\S01\Show - 1x01 - Title.mkv). Season folders can be S01, Season 1 or Specials.
+2. Save settings, then scan (F5). The first scan matches every show with TVmaze, which takes a minute or two.
+3. A show marked NO MATCH or CHECK MATCH needs its match checking: open it and choose Confirm match if it's right, or Fix match... to pick the show (Clear empties its search box).
+
+=== Library
+## Library
+A poster wall or a sortable list. Badges show new episodes, episodes airing this week, ended shows and matches to check; a green tick means you have every aired episode of the latest season. Click a show for its overview, cast, seasons and episode list.
+## Finding a show
+- Search by name, channel, genre, status or year with Ctrl+F (Esc clears).
+- Type a letter to jump to shows starting with it.
+
+=== Keeping up
+## Keeping up
+- New: episodes that arrived on the drive recently, newest first.
+- Calendar: the week ahead with UK air times and channels, and anything that aired in the last 7 days that you don't have. Save the next 3 months as an .ics file for Outlook, Google Calendar or your phone.
+- Missing episodes: aired episodes that aren't on disk, with options for specials, owned seasons only and continuing shows only. Filter by show narrows the list; Clear (or Esc) empties it.
+
+=== Tidying up
+## Tidying up
+- Filename checker: files that don't follow Show - 1x01 - Title, have the wrong title or sit in the wrong season folder. Preview, rename (subtitles, .nfo files and artwork go with the video) and undo.
+- Duplicates & quality: more than one file for the same episode, and picture quality per show. Move the copies you don't want to the holding folder (set it in Settings).
+- Problem files: tiny or unreadable episodes, unfinished downloads, samples, episodes outside a season folder, junk and orphan files, and empty folders.
+
+=== More
+## Everything else
+- Cast: everyone in your shows, with photos, biographies and their other TV work. Search cast or character narrows it; Clear (or Esc) empties it.
+- Stats: shows, episodes, space used, viewing time, free space per drive and charts.
+- Utilities: backup and restore, moving settings to another PC, a printable show list, refreshing all show info and clearing the picture cache.
+- Settings > Look: the dark Test Card look, a light version, or follow Windows.
+## Keys
+- F5: rescan the library.
+- Ctrl+F: search.
+- Esc: clear the search.
+- F1: this page.
+'@
+function Show-Help {
+    <# Fills the Help tab with one page (-Topic, such as More) and its topic buttons. #>
+    param([string]$Topic = 'Getting started')
+    $pages = [ordered]@{}
+    $name = ''
+    foreach ($line in ($script:HelpText -split "`r?`n")) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    $tabs = $ui.HelpTabs
+    if ($tabs.Children.Count -eq 0) {
+        foreach ($p in $pages.Keys) {
+            $b = New-Object Windows.Controls.Button
+            $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Padding = '14,6'; $b.Tag = $p
+            $b.Add_Click({ Show-Help -Topic $this.Tag })
+            [void]$tabs.Children.Add($b)
+        }
+    }
+    foreach ($b in $tabs.Children) {
+        if ([string]$b.Tag -eq $Topic) { $b.Style = $Win.FindResource('AccentButton') } else { $b.Style = $Win.FindResource([Windows.Controls.Button]) }
+    }
+    $accent = $Win.FindResource('Accent')
+    $panel = $ui.HelpHost
+    $panel.Children.Clear()
+    $title = New-Object Windows.Controls.TextBlock
+    $title.Text = $Topic; $title.Style = $Win.FindResource('H1'); $title.Margin = '0,0,0,4'
+    [void]$panel.Children.Add($title)
+    foreach ($line in $pages[$Topic]) {
+        if (-not $line.Trim()) { continue }
+        $tb = New-Object Windows.Controls.TextBlock
+        $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+        if ($line -match '^## (.+)$') {
+            $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = $accent; $tb.Margin = '0,16,0,6'
+            [void]$panel.Children.Add($tb); continue
+        }
+        $mark = ''
+        if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+        elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+        if ($mark) {
+            $row = New-Object Windows.Controls.DockPanel
+            $row.Margin = '6,2,0,4'
+            $m = New-Object Windows.Controls.TextBlock
+            $m.Text = $mark; $m.Width = 26; $m.Foreground = $accent; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+            [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+            $tb.Text = $line
+            [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+            [void]$panel.Children.Add($row); continue
+        }
+        $tb.Text = $line; $tb.Margin = '0,0,0,6'
+        [void]$panel.Children.Add($tb)
+    }
+    $ui.HelpScroll.ScrollToTop()
+}
+Show-Help
+
 # ---------- keyboard ----------
 $Win.Add_PreviewKeyDown({
     param($eventSource, $e)
@@ -156,6 +253,9 @@ $ui.txtAboutVersion.Text = "v$AppVersion  $DOT  $Copyright  $DOT  MIT licence  $
 $ui.txtHeaderVersion.Text = "v$AppVersion"
 $Win.Title = "$AppName v$AppVersion"
 $ui.txtAboutNew.Text = @"
+1.07
+$DOT  Help has a new look, like Download Queue Board's: buttons along the top for each topic (Getting started, Library, Keeping up, Tidying up and More), a big title for the page, headings in the app's colour, and lists with bullets and numbers. The wording is the same, just grouped into pages.
+
 1.06
 $DOT  Easier-to-see scrollbars in the light look: the scrollbar handle is darker, so it stands out from the page.
 
