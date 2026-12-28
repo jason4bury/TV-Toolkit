@@ -52,7 +52,7 @@ TV Toolkit reads your TV folders, matches each show with [TVmaze](https://www.tv
 
 ## 📦 Installation
 
-1. Download `TV-Toolkit-v1.06.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `TV-Toolkit-v1.07.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **TV Toolkit.cmd** in the unzipped folder. It makes a **TV Toolkit** shortcut there and in the Start menu, and starts TV Toolkit. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only.
